@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مسار v3.0 | رفيق البكالوريا العلمي والأدبي في سورية</title>
+  <title>مسار | رفيق البكالوريا العلمي والأدبي في سورية</title>
   <meta name="description" content="تطبيق مسار لتنظيم دراسة البكالوريا العلمي والأدبي في سورية - أوفلاين بالكامل، مجاني، وبدون إعلانات (للأندرويد فقط)." />
   <meta name="theme-color" content="#0D9488" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -233,6 +233,47 @@
       color: #fde68a;
     }
 
+    .whats-new-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(45, 212, 191, 0.26);
+      border-radius: 22px;
+      padding: 22px 24px;
+      max-width: 780px;
+      margin: 26px auto 0;
+      text-align: right;
+    }
+
+    .whats-new-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--mint);
+      margin-bottom: 10px;
+    }
+
+    .whats-new-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+
+    .whats-new-list li {
+      position: relative;
+      padding-right: 16px;
+    }
+
+    .whats-new-list li::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 11px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal-bright);
+    }
+
     section { padding: 38px 0; }
     .section-head { text-align: center; margin-bottom: 28px; }
     .section-head h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 800; margin-bottom: 6px; }
@@ -447,8 +488,8 @@
         </div>
         <span>مسار</span>
       </div>
-      <a class="nav-cta download-link" href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.0/Masar-v3.0.apk" download="Masar-v3.0.apk">
-        تحميل v3.0
+      <a class="nav-cta download-link" href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.2/Masar-v3.2.apk" download="Masar-v3.2.apk">
+        تحميل v<span class="dynamic-version-num">3.2</span>
       </a>
     </div>
   </header>
@@ -464,22 +505,22 @@
         </svg>
       </div>
 
-      <div class="hero-pill">البكالوريا العلمي والأدبي في سورية • الإصدار 3.0</div>
+      <div class="hero-pill">البكالوريا العلمي والأدبي في سورية • الإصدار <span class="dynamic-version-num">3.2</span></div>
 
       <h1>تطبيق <span>مسار</span> — رفيقك الذكي لتنظيم دراسة البكالوريا</h1>
 
       <p class="hero-desc">
-        مكتبتك الدراسية المرنة مع استيراد منهاج العلمي والأدبي، التخطيط اليومي المرن، مؤشر الفرجة مقابل التطبيق، بطاقات SM-2، رادار الأخطاء، المشغلات الذكية، النقل اللاسلكي، والذكاء الاصطناعي في تطبيق أندرويد واحد سريع، مجاني بالكامل، وبدون إعلانات.
+        مكتبتك الدراسية المرنة، التخطيط اليومي مع المهام الفرعية واستيراد JSON، خريطة طريق رحلتك في البكالوريا، مؤشر الفرجة مقابل التطبيق، بطاقات SM-2، المشغلات الذكية، النقل اللاسلكي، والذكاء الاصطناعي في تطبيق أندرويد واحد سريع، مجاني بالكامل، وبدون إعلانات.
       </p>
 
       <div class="cta-group">
-        <a class="btn-primary download-link" href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.0/Masar-v3.0.apk" download="Masar-v3.0.apk">
+        <a class="btn-primary download-link" href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.2/Masar-v3.2.apk" download="Masar-v3.2.apk">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          تحميل مسار v3.0 للأندرويد (تحميل مباشر)
+          <span>تحميل مسار v<span class="dynamic-version-num">3.2</span> للأندرويد (تحميل مباشر)</span>
         </a>
         <a class="btn-secondary" href="#install-guide">
           طريقة التثبيت الآمن
@@ -498,6 +539,11 @@
         <span class="spec-chip">أندرويد 8.0 فأحدث</span>
         <span class="spec-chip spec-chip-warn">للأندرويد فقط (غير متوفر للآيفون حالياً)</span>
       </div>
+
+      <div class="whats-new-card hidden" id="whats-new-card">
+        <h3>ما الجديد في الإصدار <span class="dynamic-version-num">3.2</span></h3>
+        <ul class="whats-new-list" id="whats-new-list"></ul>
+      </div>
     </section>
 
     <section id="gallery-section">
@@ -515,7 +561,7 @@
 
     <section id="features">
       <div class="section-head">
-        <h2>شو بيقدملك تطبيق مسار v3.0؟</h2>
+        <h2>شو بيقدملك تطبيق مسار v<span class="dynamic-version-num">3.2</span>؟</h2>
         <p>مصمم على واقع دراسة طالب البكالوريا العلمي والأدبي في سورية</p>
       </div>
 
@@ -532,8 +578,8 @@
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </div>
-          <h3>التخطيط اليومي المرن</h3>
-          <p>خطط مهامك لكل تاريخ على حدة بحرية كاملة، رحّل المهام غير المنجزة للغد، أو انسخها ليوم آخر دون قيود الجداول الجامدة.</p>
+          <h3>التخطيط اليومي والمهام الفرعية</h3>
+          <p>خطط مهامك مع ملاحظات وخطوات فرعية ومرفقات، أو استورد برنامجك من أي صورة عبر JSON واحذفه أو رحّله بحرية كاملة.</p>
         </div>
 
         <div class="feature-card">
@@ -548,8 +594,8 @@
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </div>
-          <h3>الاسترجاع النشط SM-2 ورادار الأخطاء</h3>
-          <p>بطاقات مراجعة ذكية ونجمات بخوارزمية SM-2، اختبار مخلط لعدة دروس ومواد، ورادار للأخطاء المتكررة بعداد لتثبيت الثغرات.</p>
+          <h3>بطاقات SM-2 والأخطاء والنكشات</h3>
+          <p>بطاقات مراجعة ذكية بخوارزمية SM-2، اختبار عشوائي لعدة دروس ومواد، وسجل الأخطاء والنكشات بعداد تكرار، مع خريطة طريق رحلتك في البكالوريا.</p>
         </div>
 
         <div class="feature-card">
@@ -557,31 +603,31 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-7a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><line x1="9" y1="14" x2="9.01" y2="14"/><line x1="15" y1="14" x2="15.01" y2="14"/></svg>
           </div>
           <h3>مركز الذكاء الاصطناعي الاختياري</h3>
-          <p>محادثة دراسية ذكية، توليد اختبارات من صفحات PDF أو الصور، ومحاكاة النماذج الاسترشادية باستخدام مفتاحك المجاني مع عدّاد استهلاك يومي.</p>
+          <p>محادثة دراسية ذكية بمعادلات واضحة وسجل محفوظ، توليد اختبارات من صفحات PDF أو الصور، ومحاكاة النماذج الاسترشادية بمفتاحك المجاني.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
           </div>
-          <h3>التسميع الصوتي وعارض HTML</h3>
-          <p>مسجل صوت أوفلاين (60 ثانية) لاختبار فهمك للدرس بصوتك، خرائط ذهنية تفاعلية، وعارض معزول وآمن لصفحات الشرح التفاعلية HTML.</p>
+          <h3>تسميع لايف وعارض HTML</h3>
+          <p>تسميع تفاعلي صوتي حي ووضع أوفلاين 60 ثانية، خرائط ذهنية تفاعلية، وعارض معزول وآمن لصفحات الشرح التفاعلية HTML.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
           </div>
-          <h3>مشغلات ذكية للفيديو والصوت وPDF</h3>
-          <p>يوتيوب بدون تشتت، فيديو محلي بإيماءات السطوع والصوت، التوقف التلقائي للتطبيق، تكرار A-B الصوتي في الخلفية، وحفظ آخر صفحة في PDF.</p>
+          <h3>مصادري التعليمية ومشغل يوتيوب</h3>
+          <p>مشاهدة قوائم الأساتذة بأسلوب يوتيوب المريح الخالي من التشتت مع الصور المصغرة، التحديث التلقائي للدروس الجديدة، الملاحظات، وتكرار A-B الصوتي.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h3>الساحة الأونلاين وغرف الدراسة</h3>
-          <p>ادرس مع أصدقائك في غرف خاصة، مؤقت دراسة جماعي مرن، تصدر يومي وأسبوعي، تحيات تشجيعية، وروابط مكالمات تلغرام أو واتساب.</p>
+          <h3>الدراسة مع الأصدقاء والمتجر</h3>
+          <p>غرف دراسة، أصدقاء وطلبات صداقة، مؤقت دراسة جماعي، متجر مكافآت وأفاتارات وثيمات بنقاط تعبك الحقيقي، وروابط مكالمات تلغرام أو واتساب.</p>
         </div>
 
         <div class="feature-card">
@@ -598,7 +644,7 @@
       <div class="install-box">
         <div class="section-head" style="margin-bottom: 10px;">
           <h2>طريقة التثبيت والتحديث الآمن</h2>
-          <p>لو كان عندك أي إصدار قديم، ثبّت v3.0 فوقه مباشرة دون حذفه حتى تحافظ على بياناتك</p>
+          <p>لو كان عندك أي إصدار قديم، ثبّت الإصدار الجديد فوقه مباشرة دون حذفه حتى تحافظ على بياناتك</p>
         </div>
 
         <div class="steps-list">
@@ -610,7 +656,7 @@
           <div class="step-item">
             <span class="step-num">2</span>
             <h4>فتح الملف والسماح بالتثبيت</h4>
-            <p>افتح ملف <strong>Masar-v3.0.apk</strong> من التنزيلات، واسمح بالتثبيت من هذا المصدر إن طُلب منك.</p>
+            <p>افتح ملف <strong>Masar-v<span class="dynamic-version-num">3.2</span>.apk</strong> من التنزيلات، واسمح بالتثبيت من هذا المصدر إن طُلب منك.</p>
           </div>
           <div class="step-item">
             <span class="step-num">3</span>
@@ -635,12 +681,12 @@
           <p>حالياً التطبيق متاح لأجهزة أندرويد فقط (إصدار 8.0 فأحدث)، وغير متوفر لأجهزة آيفون (iOS) في الوقت الحالي.</p>
         </details>
         <details>
-          <summary>كيف أحدث من النسخ القديمة إلى v3.0 بدون ما يضيع تعبي؟</summary>
-          <p>للاحتياط دائماً صدّر نسخة احتياطية ZIP من حسابي ← النسخ الاحتياطي، ثم ثبّت ملف Masar-v3.0.apk مباشرة فوق النسخة القديمة دون حذفها، وستنتقل جميع دروسك ومرفقاتك وامتحاناتك تلقائياً. ومن صفحة حسابي ← تحديثات التطبيق يمكنك التحديث مباشرة من داخل التطبيق.</p>
+          <summary>كيف أحدث من النسخ القديمة دون ما يضيع تعبي؟</summary>
+          <p>للاحتياط دائماً صدّر نسخة احتياطية ZIP من حسابي ← النسخ الاحتياطي، ثم ثبّت الملف الجديد مباشرة فوق النسخة القديمة دون حذفها، وستنتقل جميع دروسك ومرفقاتك وامتحاناتك تلقائياً. ومن صفحة حسابي ← تحديثات التطبيق يمكنك التحديث مباشرة من داخل التطبيق.</p>
         </details>
         <details>
           <summary>هل التطبيق يحتاج إنترنت ليعمل؟</summary>
-          <p>لا، كل الميزات الأساسية تعمل أوفلاين بالكامل. الإنترنت مطلوب فقط عند تشغيل فيديوهات يوتيوب، أو الدخول للساحة الأونلاين الاختيارية، أو استخدام مركز الذكاء الاصطناعي الاختياري، أو التحقق من التحديثات.</p>
+          <p>لا، كل الميزات الأساسية تعمل أوفلاين بالكامل. الإنترنت مطلوب فقط عند تشغيل فيديوهات يوتيوب، أو الدخول للدراسة مع الأصدقاء، أو استخدام مركز الذكاء الاصطناعي الاختياري، أو التحقق من التحديثات.</p>
         </details>
         <details>
           <summary>كيف أضمن عدم ضياع بياناتي إذا فرمتت الجوال؟</summary>
@@ -670,8 +716,8 @@
           لا تنسَ الدعاء لي بالتوفيق بالبكالوريا، وقراءة سورة الفاتحة والدعاء بالرحمة والمغفرة عن روح والدي المرحوم
           <strong>درويش صيبعة</strong>.
         </p>
-        <a class="btn-primary download-link" href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.0/Masar-v3.0.apk" download="Masar-v3.0.apk">
-          تحميل تطبيق مسار v3.0 للأندرويد الآن
+        <a class="btn-primary download-link" href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.2/Masar-v3.2.apk" download="Masar-v3.2.apk">
+          <span>تحميل تطبيق مسار v<span class="dynamic-version-num">3.2</span> للأندرويد الآن</span>
         </a>
       </div>
     </section>
@@ -679,7 +725,7 @@
 
   <footer>
     <div class="container">
-      <p><strong>تطبيق مسار</strong> • الإصدار 3.0 • تطوير الطالب: <strong>محمود صيبعة</strong></p>
+      <p><strong>تطبيق مسار</strong> • الإصدار <span class="dynamic-version-num">3.2</span> • تطوير الطالب: <strong>محمود صيبعة</strong></p>
       <p style="margin-top: 4px;">مخصّص لطلاب البكالوريا العلمي والأدبي في سورية (للأندرويد فقط)</p>
     </div>
   </footer>
@@ -730,6 +776,47 @@
           } catch (e) {}
         });
       });
+
+      // قراءة رقم الإصدار ورابط الـ APK وما الجديد تلقائياً من version.json
+      fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (info) {
+          if (!info) return;
+          var ver = (info.latestVersionName || '').trim();
+          var apk = (info.apkUrl || '').trim();
+
+          if (ver) {
+            document.title = 'مسار v' + ver + ' | رفيق البكالوريا العلمي والأدبي في سورية';
+            document.querySelectorAll('.dynamic-version-num').forEach(function (el) {
+              el.textContent = ver;
+            });
+          }
+
+          if (apk && apk.indexOf('https://') === 0) {
+            document.querySelectorAll('.download-link').forEach(function (a) {
+              a.setAttribute('href', apk);
+              if (ver) a.setAttribute('download', 'Masar-v' + ver + '.apk');
+            });
+          }
+
+          var notes = [];
+          if (Array.isArray(info.added)) notes = notes.concat(info.added);
+          if (Array.isArray(info.improved)) notes = notes.concat(info.improved);
+          if (Array.isArray(info.fixed)) notes = notes.concat(info.fixed);
+
+          var box = document.getElementById('whats-new-card');
+          var list = document.getElementById('whats-new-list');
+          if (box && list && notes.length > 0) {
+            list.innerHTML = '';
+            notes.slice(0, 6).forEach(function (item) {
+              var li = document.createElement('li');
+              li.textContent = String(item);
+              list.appendChild(li);
+            });
+            box.classList.remove('hidden');
+          }
+        })
+        .catch(function () {});
     })();
   </script>
 </body>
