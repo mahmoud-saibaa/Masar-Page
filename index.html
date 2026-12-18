@@ -3,53 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مسار | رفيق البكالوريا العلمي والأدبي في سورية</title>
+  <title>مسار | رفيقك الذكي لتنظيم دراسة البكالوريا</title>
   <meta name="description" content="تطبيق مسار لتنظيم دراسة البكالوريا العلمي والأدبي في سورية - أوفلاين بالكامل، مجاني، وبدون إعلانات (للأندرويد فقط)." />
-  <meta name="theme-color" content="#0D9488" />
+  <meta name="theme-color" content="#06151A" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=Tajawal:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #071316;
-      --bg-surface: #0e1e23;
-      --bg-card: #13282f;
-      --border: rgba(45, 212, 191, 0.16);
-      --teal: #0d9488;
-      --teal-bright: #14b8a6;
-      --mint: #99f6e4;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --amber: #f59e0b;
+      --bg: #06151A;
+      --surface-lowest: #0C1B20;
+      --surface-low: #0F1E23;
+      --surface: #132227;
+      --surface-high: #1E2C31;
+      --surface-highest: #28373C;
+      --border: #2B3B3A;
+      --border-strong: #4A5A57;
+      --primary: #4FDBC8;
+      --primary-hover: #14B8A6;
+      --on-primary: #003731;
+      --text: #D5E5EC;
+      --text-muted: #9EB1AC;
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.1);
+      --amber-border: rgba(245, 158, 11, 0.28);
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --max-w: 1180px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: radial-gradient(circle at top center, #0d3336 0%, var(--bg-dark) 48%);
+      font-family: 'Readex Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.7;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Tajawal', 'Readex Pro', system-ui, sans-serif;
     }
 
     a { color: inherit; text-decoration: none; }
 
     .container {
       width: 100%;
-      max-width: 1060px;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 22px;
     }
 
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Top Navbar */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 19, 22, 0.84);
+      z-index: 40;
+      background: rgba(6, 21, 26, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -57,690 +79,1068 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0;
-      gap: 12px;
+      gap: 16px;
+      padding: 14px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 1.2rem;
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
       overflow: hidden;
-      background: linear-gradient(135deg, var(--teal), var(--teal-bright));
+      background: var(--primary);
+      color: var(--on-primary);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.25);
     }
 
-    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .nav-cta {
-      background: linear-gradient(135deg, var(--teal), var(--teal-bright));
-      color: #042f2e;
-      font-weight: 800;
-      font-size: 0.9rem;
-      padding: 8px 18px;
-      border-radius: 999px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+    .brand-title { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+
+    .version-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
     }
 
-    .nav-cta:hover { transform: translateY(-1px); opacity: 0.95; }
-
-    .hero { padding: 46px 0 34px; text-align: center; }
-
-    .hero-logo-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 18px;
-      border-radius: 26px;
-      overflow: hidden;
-      background: linear-gradient(145deg, #0f766e, #14b8a6);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 18px 42px rgba(20, 184, 166, 0.3);
-      border: 1px solid rgba(153, 246, 228, 0.25);
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
     }
 
-    .hero-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-links a:hover { color: var(--text); }
 
-    .hero-pill {
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(20, 184, 166, 0.12);
-      border: 1px solid rgba(45, 212, 191, 0.3);
-      color: var(--mint);
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.9rem, 5vw, 3rem);
-      font-weight: 900;
-      line-height: 1.3;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 span { color: var(--teal-bright); }
-
-    .hero-desc {
-      max-width: 690px;
-      margin: 0 auto 26px;
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
     }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #0d9488, #2dd4bf);
-      color: #042f2e;
-      font-weight: 900;
-      font-size: 1.08rem;
-      padding: 15px 30px;
-      border-radius: 18px;
-      box-shadow: 0 14px 30px rgba(20, 184, 166, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 36px rgba(20, 184, 166, 0.38);
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-1px);
     }
 
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--bg-card);
+      background: var(--surface-lowest);
       color: var(--text);
       border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 15px 24px;
-      border-radius: 18px;
-      transition: background 0.2s ease;
     }
 
-    .btn-secondary:hover { background: #18343d; }
+    .btn-secondary:hover {
+      background: var(--surface-low);
+      border-color: var(--border-strong);
+    }
 
-    .download-counter-badge {
+    .btn-lg {
+      padding: 13px 22px;
+      font-size: 0.98rem;
+    }
+
+    /* Sections */
+    .section { padding: 52px 0; }
+    .section-tight { padding: 0 0 56px; }
+
+    /* Asymmetric Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .pill-status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(19, 40, 47, 0.9);
-      border: 1px solid rgba(45, 212, 191, 0.28);
-      color: #ccfbf1;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 7px 16px;
+      background: var(--surface-lowest);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      margin-bottom: 18px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .pill-status svg { color: var(--primary); flex-shrink: 0; }
+
+    .hero-copy h1 {
+      font-size: clamp(2rem, 5vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 60ch;
+      line-height: 1.8;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.86rem;
     }
 
     .counter-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--teal-bright);
-      box-shadow: 0 0 8px var(--teal-bright);
+      background: var(--primary);
     }
 
-    .specs-bar {
+    .trust-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .trust-item {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .spec-chip {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 12px;
-    }
-
-    .spec-chip-warn {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      color: #fde68a;
-    }
-
-    .whats-new-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(45, 212, 191, 0.26);
-      border-radius: 22px;
-      padding: 22px 24px;
-      max-width: 780px;
-      margin: 26px auto 0;
-      text-align: right;
-    }
-
-    .whats-new-card h3 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--mint);
-      margin-bottom: 10px;
-    }
-
-    .whats-new-list {
-      list-style: none;
-      display: grid;
+      align-items: center;
       gap: 7px;
-      color: #e2e8f0;
-      font-size: 0.94rem;
     }
 
-    .whats-new-list li {
-      position: relative;
-      padding-right: 16px;
-    }
+    .trust-item svg { color: var(--primary); flex-shrink: 0; }
+    .trust-item.warn { color: #FDE68A; }
+    .trust-item.warn svg { color: var(--amber); }
 
-    .whats-new-list li::before {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 11px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--teal-bright);
-    }
-
-    section { padding: 38px 0; }
-    .section-head { text-align: center; margin-bottom: 28px; }
-    .section-head h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 800; margin-bottom: 6px; }
-    .section-head p { color: var(--text-muted); font-size: 0.98rem; }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .shot-card {
-      background: var(--bg-card);
+    /* Hero Device Preview Card */
+    .preview-shell {
+      background: var(--surface-low);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-    }
-
-    .shot-card img { width: 100%; height: auto; display: block; }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .feature-card {
-      background: linear-gradient(180deg, var(--bg-card), var(--bg-surface));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .feature-card:hover { transform: translateY(-3px); border-color: rgba(45, 212, 191, 0.42); }
-
-    .feature-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: rgba(20, 184, 166, 0.14);
-      color: var(--teal-bright);
-      display: grid;
-      place-items: center;
-      margin-bottom: 14px;
-    }
-
-    .feature-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; color: #ffffff; }
-    .feature-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; }
-
-    .install-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 28px;
-    }
-
-    .steps-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .step-item {
-      background: rgba(7, 19, 22, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       padding: 18px;
     }
 
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--teal);
-      color: #ffffff;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .step-item h4 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
-    .step-item p { font-size: 0.9rem; color: var(--text-muted); }
-
-    .play-protect-note {
-      margin-top: 18px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: #fde68a;
-      border-radius: 16px;
-      padding: 14px 18px;
-      font-size: 0.92rem;
-    }
-
-    .faq-list { display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
-
-    details {
-      background: var(--bg-card);
+    .preview-inner {
+      background: var(--surface-lowest);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    summary {
-      font-weight: 800;
-      cursor: pointer;
-      list-style: none;
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .preview-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .preview-progress {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .flex-between {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    summary::-webkit-details-marker { display: none; }
-    details p { margin-top: 10px; color: var(--text-muted); font-size: 0.94rem; }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-highest);
+      overflow: hidden;
+    }
 
-    .support-box {
-      background: var(--bg-card);
+    .progress-fill {
+      width: 68%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .preview-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-lowest);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px 22px;
-      text-align: center;
-      max-width: 820px;
-      margin: 0 auto;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
     }
 
-    .support-box h2 {
-      font-size: clamp(1.3rem, 3vw, 1.7rem);
-      font-weight: 800;
-      margin-bottom: 8px;
+    .preview-task-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .support-box p {
+    .preview-task-left svg { color: var(--primary); flex-shrink: 0; }
+
+    .preview-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
       color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
     }
 
-    .contact-links {
+    /* Release Notes Box */
+    .panel {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .panel-header {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header-main {
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
 
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(7, 19, 22, 0.65);
-      border: 1px solid rgba(45, 212, 191, 0.28);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.96rem;
-      padding: 13px 22px;
-      border-radius: 16px;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .contact-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--teal-bright);
-      background: rgba(20, 184, 166, 0.12);
-    }
-
-    .contact-btn svg {
-      color: var(--teal-bright);
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      background: var(--surface-lowest);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
       flex-shrink: 0;
     }
 
-    .dua-card {
-      background: linear-gradient(135deg, rgba(13, 148, 136, 0.16), rgba(14, 30, 35, 0.95));
-      border: 1px solid rgba(45, 212, 191, 0.32);
-      border-radius: 26px;
-      padding: 28px 22px;
-      text-align: center;
-      margin-top: 10px;
+    .notes-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 18px;
     }
 
-    .dua-card h3 { font-size: 1.25rem; font-weight: 800; color: var(--mint); margin-bottom: 8px; }
-    .dua-card p { max-width: 680px; margin: 0 auto 20px; color: #e2e8f0; font-size: 0.98rem; }
+    .notes-grid li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-lowest);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      font-size: 0.92rem;
+    }
 
+    .notes-grid li svg { color: var(--primary); margin-top: 4px; flex-shrink: 0; }
+
+    /* Bento Features */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3.6vw, 2.2rem);
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 62ch;
+    }
+
+    .bento-top, .bento-mid, .bento-bot {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .bento-bot { margin-bottom: 0; }
+
+    .card {
+      background: var(--surface-lowest);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .card-alt { background: var(--surface-low); }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-head-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Install Stepper */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 22px 0 18px;
+    }
+
+    .step-card {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .step-card h3 { font-size: 1.05rem; font-weight: 700; }
+    .step-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .callout {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #FDE68A;
+      font-size: 0.92rem;
+    }
+
+    .callout svg { color: var(--amber); margin-top: 3px; flex-shrink: 0; }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details {
+      background: var(--surface-lowest);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { background: var(--surface-low); }
+
+    summary svg {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    details[open] summary svg { transform: rotate(180deg); }
+
+    details .faq-body {
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact & Dedication */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 24px 0 34px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 24px;
+      background: var(--surface-low);
+      padding: 22px 0;
+      font-size: 0.86rem;
     }
 
-    footer strong { color: var(--text); }
-    .hidden { display: none !important; }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .footer-muted { color: var(--text-muted); }
+
+    /* Responsive Desktop Grid */
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .trust-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento-mid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .bento-bot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer-inner { flex-direction: row; text-align: right; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 7fr 5fr; gap: 38px; }
+      .notes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .bento-top { grid-template-columns: 7fr 5fr; }
+      .bento-bot { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .faq-grid { grid-template-columns: 4fr 8fr; }
+      .bottom-grid { grid-template-columns: 5fr 7fr; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Sticky Top Navigation -->
   <header class="navbar">
     <div class="container navbar-inner">
-      <div class="brand">
+      <a href="#" class="brand">
         <div class="brand-icon">
           <img src="app_icon.png" alt="شعار مسار" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <svg style="display:none; width:24px; height:24px;" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg style="display:none;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 6s4-2 10 0c6-2 10 0 10 0v13s-4-2-10 0c-6-2-10 0-10 0V6z"/>
             <path d="M12 6v13"/>
-            <path d="M12 3l1.2 1.8L15 6l-1.8 1.2L12 9l-1.2-1.8L9 6l1.8-1.2z"/>
           </svg>
         </div>
-        <span>مسار</span>
-      </div>
-      <a class="nav-cta download-link" href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.2/Masar-v3.2.apk" download="Masar-v3.2.apk">
-        تحميل v<span class="dynamic-version-num">3.2</span>
+        <span class="brand-title">مسار</span>
+        <span class="version-tag mono" dir="ltr">v<span class="dynamic-version-num">3.2</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#whats-new">ما الجديد</a>
+        <a href="#features">المميزات</a>
+        <a href="#install">التثبيت الآمن</a>
+        <a href="#faq">أسئلة شائعة</a>
+      </nav>
+
+      <a href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.2/Masar-v3.2.apk" download="Masar-v3.2.apk" class="btn btn-primary download-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>تحميل <span dir="ltr">v<span class="dynamic-version-num">3.2</span></span></span>
       </a>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-logo-wrap">
-        <img src="app_icon.png" alt="أيقونة تطبيق مسار" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <svg style="display:none; width:52px; height:52px;" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 6s4-2 10 0c6-2 10 0 10 0v13s-4-2-10 0c-6-2-10 0-10 0V6z"/>
-          <path d="M12 6v13"/>
-          <path d="M12 2l1.2 1.8L15 5l-1.8 1.2L12 8l-1.2-1.8L9 5l1.8-1.2z"/>
-        </svg>
-      </div>
+  <main>
+    <!-- Asymmetric Split Hero -->
+    <section id="download" class="section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill-status">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+            <span>البكالوريا العلمي والأدبي في سورية • الإصدار <span class="dynamic-version-num">3.2</span></span>
+          </span>
 
-      <div class="hero-pill">البكالوريا العلمي والأدبي في سورية • الإصدار <span class="dynamic-version-num">3.2</span></div>
+          <h1>تطبيق مسار — رفيقك الذكي لتنظيم دراسة البكالوريا</h1>
 
-      <h1>تطبيق <span>مسار</span> — رفيقك الذكي لتنظيم دراسة البكالوريا</h1>
+          <p class="hero-desc">
+            مكتبتك الدراسية المرنة، التخطيط اليومي مع المهام الفرعية واستيراد JSON، خريطة طريق رحلتك في البكالوريا، مؤشر الفرجة مقابل التطبيق، بطاقات SM-2، المشغلات الذكية، النقل اللاسلكي، والذكاء الاصطناعي في تطبيق أندرويد واحد سريع، مجاني بالكامل، وبدون إعلانات.
+          </p>
 
-      <p class="hero-desc">
-        مكتبتك الدراسية المرنة، التخطيط اليومي مع المهام الفرعية واستيراد JSON، خريطة طريق رحلتك في البكالوريا، مؤشر الفرجة مقابل التطبيق، بطاقات SM-2، المشغلات الذكية، النقل اللاسلكي، والذكاء الاصطناعي في تطبيق أندرويد واحد سريع، مجاني بالكامل، وبدون إعلانات.
-      </p>
+          <div class="cta-row">
+            <a href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.2/Masar-v3.2.apk" download="Masar-v3.2.apk" class="btn btn-primary btn-lg download-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>تحميل مسار <span dir="ltr">v<span class="dynamic-version-num">3.2</span></span> للأندرويد (تحميل مباشر)</span>
+            </a>
 
-      <div class="cta-group">
-        <a class="btn-primary download-link" href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.2/Masar-v3.2.apk" download="Masar-v3.2.apk">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>تحميل مسار v<span class="dynamic-version-num">3.2</span> للأندرويد (تحميل مباشر)</span>
-        </a>
-        <a class="btn-secondary" href="#install-guide">
-          طريقة التثبيت الآمن
-        </a>
-      </div>
-
-      <div class="download-counter-badge" id="counter-badge">
-        <span class="counter-dot"></span>
-        <span>عدد مرّات الضغط على التحميل: <strong id="download-count">...</strong></span>
-      </div>
-
-      <div class="specs-bar">
-        <span class="spec-chip">للفرعين العلمي والأدبي</span>
-        <span class="spec-chip">يعمل أوفلاين بالكامل</span>
-        <span class="spec-chip">مجاني 100% بدون إعلانات</span>
-        <span class="spec-chip">أندرويد 8.0 فأحدث</span>
-        <span class="spec-chip spec-chip-warn">للأندرويد فقط (غير متوفر للآيفون حالياً)</span>
-      </div>
-
-      <div class="whats-new-card hidden" id="whats-new-card">
-        <h3>ما الجديد في الإصدار <span class="dynamic-version-num">3.2</span></h3>
-        <ul class="whats-new-list" id="whats-new-list"></ul>
-      </div>
-    </section>
-
-    <section id="gallery-section">
-      <div class="section-head">
-        <h2>نظرة من داخل التطبيق</h2>
-        <p>واجهة عربية عصرية هادئة مصممة للتركيز وتقليل التشتت</p>
-      </div>
-      <div class="gallery-grid" id="gallery-grid">
-        <div class="shot-card"><img src="promo_1.png" alt="تطبيق مسار 1" loading="lazy" onerror="handleMissingShot(this)" /></div>
-        <div class="shot-card"><img src="promo_2.png" alt="تطبيق مسار 2" loading="lazy" onerror="handleMissingShot(this)" /></div>
-        <div class="shot-card"><img src="promo_3.png" alt="تطبيق مسار 3" loading="lazy" onerror="handleMissingShot(this)" /></div>
-        <div class="shot-card"><img src="promo_4.png" alt="تطبيق مسار 4" loading="lazy" onerror="handleMissingShot(this)" /></div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="section-head">
-        <h2>شو بيقدملك تطبيق مسار v<span class="dynamic-version-num">3.2</span>؟</h2>
-        <p>مصمم على واقع دراسة طالب البكالوريا العلمي والأدبي في سورية</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <a href="#install" class="btn btn-secondary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>طريقة التثبيت الآمن</span>
+            </a>
           </div>
-          <h3>مكتبتي المرنة + استيراد المنهاج</h3>
-          <p>أنشئ موادك ووحداتك ودروسك حسب ترتيب أستاذك، أو استورد منهاج البكالوريا العلمي والأدبي الجاهز بضغطة واحدة مع حرية التعديل والمشاركة.</p>
+
+          <div class="counter-pill">
+            <span class="counter-dot"></span>
+            <span>عدد مرّات الضغط على التحميل: <strong id="download-count" class="mono">...</strong></span>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <span>يعمل أوفلاين بالكامل</span>
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              <span>مجاني 100% بدون إعلانات</span>
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>أندرويد 8.0 فأحدث</span>
+            </div>
+            <div class="trust-item warn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>للأندرويد فقط (ليس للآيفون)</span>
+            </div>
+          </div>
         </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          </div>
-          <h3>التخطيط اليومي والمهام الفرعية</h3>
-          <p>خطط مهامك مع ملاحظات وخطوات فرعية ومرفقات، أو استورد برنامجك من أي صورة عبر JSON واحذفه أو رحّله بحرية كاملة.</p>
-        </div>
+        <!-- Device Preview Card -->
+        <div class="preview-shell">
+          <div class="preview-inner">
+            <div class="preview-top">
+              <div class="preview-brand">
+                <div class="preview-badge-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+                </div>
+                <span>خريطة رحلتك اليوم</span>
+              </div>
+              <span class="version-tag mono" style="color: var(--primary);" dir="ltr">v<span class="dynamic-version-num">3.2</span></span>
+            </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <h3>مؤقت التركيز + الفرجة مقابل التطبيق</h3>
-          <p>مؤقت عملي (30–120 دقيقة وعد تصاعدي)، عدّاد طافي فوق التطبيقات، خيار كتم الإشعارات، ومؤشر يكشف وهم الإنجاز بين المشاهدة والحل الفعلي.</p>
-        </div>
+            <div class="preview-progress">
+              <div class="flex-between" style="font-size: 0.9rem; font-weight: 600;">
+                <span>الرياضيات — وحدة التحليل</span>
+                <span class="mono" style="color: var(--primary);">68%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+              <div class="flex-between" style="font-size: 0.78rem; color: var(--text-muted);">
+                <span>مؤشر الفرجة مقابل التطبيق</span>
+                <span style="color: var(--primary); font-weight: 500;">تطبيق فعلي 74%</span>
+              </div>
+            </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-          </div>
-          <h3>بطاقات SM-2 والأخطاء والنكشات</h3>
-          <p>بطاقات مراجعة ذكية بخوارزمية SM-2، اختبار عشوائي لعدة دروس ومواد، وسجل الأخطاء والنكشات بعداد تكرار، مع خريطة طريق رحلتك في البكالوريا.</p>
-        </div>
+            <div class="preview-tasks">
+              <span style="font-size: 0.78rem; color: var(--text-muted);">خطة اليوم والمهام الفرعية</span>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-7a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><line x1="9" y1="14" x2="9.01" y2="14"/><line x1="15" y1="14" x2="15.01" y2="14"/></svg>
-          </div>
-          <h3>مركز الذكاء الاصطناعي الاختياري</h3>
-          <p>محادثة دراسية ذكية بمعادلات واضحة وسجل محفوظ، توليد اختبارات من صفحات PDF أو الصور، ومحاكاة النماذج الاسترشادية بمفتاحك المجاني.</p>
-        </div>
+              <div class="preview-task-row">
+                <div class="preview-task-left">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>حل تمرينات النهايات والاستمرار</span>
+                </div>
+                <span class="mono" style="font-size: 0.76rem; color: var(--text-muted);" dir="ltr">45m</span>
+              </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-          </div>
-          <h3>تسميع لايف وعارض HTML</h3>
-          <p>تسميع تفاعلي صوتي حي ووضع أوفلاين 60 ثانية، خرائط ذهنية تفاعلية، وعارض معزول وآمن لصفحات الشرح التفاعلية HTML.</p>
-        </div>
+              <div class="preview-task-row">
+                <div class="preview-task-left">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>مراجعة بطاقات SM-2 (الفيزياء)</span>
+                </div>
+                <span class="mono" style="font-size: 0.76rem; color: var(--primary);">18 بطاقة</span>
+              </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-          </div>
-          <h3>مصادري التعليمية ومشغل يوتيوب</h3>
-          <p>مشاهدة قوائم الأساتذة بأسلوب يوتيوب المريح الخالي من التشتت مع الصور المصغرة، التحديث التلقائي للدروس الجديدة، الملاحظات، وتكرار A-B الصوتي.</p>
-        </div>
+              <div class="preview-task-row">
+                <div class="preview-task-left" style="color: var(--text-muted);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span style="color: var(--text);">جلسة تركيز مع كتم الإشعارات</span>
+                </div>
+                <span class="mono" style="font-size: 0.76rem; color: var(--text-muted);">60:00</span>
+              </div>
+            </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="preview-foot">
+              <span>نسخة أندرويد مباشرة</span>
+              <span class="mono" style="color: var(--text);" dir="ltr">Masar-v<span class="dynamic-version-num">3.2</span>.apk</span>
+            </div>
           </div>
-          <h3>الدراسة مع الأصدقاء والمتجر</h3>
-          <p>غرف دراسة، أصدقاء وطلبات صداقة، مؤقت دراسة جماعي، متجر مكافآت وأفاتارات وثيمات بنقاط تعبك الحقيقي، وروابط مكالمات تلغرام أو واتساب.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-          </div>
-          <h3>النقل اللاسلكي والمعدل والـ ZIP</h3>
-          <p>انقل ملفاتك من اللابتوب للهاتف عبر الواي فاي بمسح QR، احسب معدلك (2700 علمي / 2400 أدبي)، وصدّر نسختك بصيغة ZIP مع تحديث مباشر.</p>
         </div>
       </div>
     </section>
 
-    <section id="install-guide">
-      <div class="install-box">
-        <div class="section-head" style="margin-bottom: 10px;">
-          <h2>طريقة التثبيت والتحديث الآمن</h2>
-          <p>لو كان عندك أي إصدار قديم، ثبّت الإصدار الجديد فوقه مباشرة دون حذفه حتى تحافظ على بياناتك</p>
-        </div>
+    <!-- Dynamic What's New Section (Auto-populated from version.json) -->
+    <section id="whats-new" class="section-tight">
+      <div class="container">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-header-main">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div>
+                <h2 style="font-size: 1.35rem; font-weight: 700;">ما الجديد في الإصدار <span class="dynamic-version-num">3.2</span></h2>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">تحديثات مصممة بناءً على تجربة طلاب البكالوريا اليومية</p>
+              </div>
+            </div>
+            <span class="version-tag mono" dir="ltr">RELEASE <span class="dynamic-version-num">3.2</span></span>
+          </div>
 
-        <div class="steps-list">
-          <div class="step-item">
-            <span class="step-num">1</span>
-            <h4>تحميل ملف التطبيق</h4>
-            <p>اضغط على زر التحميل أعلاه ليبدأ تنزيل ملف التطبيق المباشر فوراً دون أي صفحات إعلانات.</p>
-          </div>
-          <div class="step-item">
-            <span class="step-num">2</span>
-            <h4>فتح الملف والسماح بالتثبيت</h4>
-            <p>افتح ملف <strong>Masar-v<span class="dynamic-version-num">3.2</span>.apk</strong> من التنزيلات، واسمح بالتثبيت من هذا المصدر إن طُلب منك.</p>
-          </div>
-          <div class="step-item">
-            <span class="step-num">3</span>
-            <h4>تجاوز تنبيه Play Protect</h4>
-            <p>اضغط على «مزيد من التفاصيل» ثم «التثبيت على أي حال»، ويمكنك متابعة التحديثات القادمة مباشرة من داخل التطبيق.</p>
-          </div>
-        </div>
-
-        <div class="play-protect-note">
-          <strong>لماذا قد يظهر تنبيه Google Play Protect؟</strong> لأن التطبيق مشروع طلابي مجاني 100% وغير مرفوع على متجر Google Play؛ التنبيه يظهر تلقائياً لأي ملف APK يتم تحميله من خارج المتجر ولا يعني وجود أي مشكلة.
+          <ul class="notes-grid" id="whats-new-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>خريطة طريق رحلتي في البكالوريا مع مذكرات الطريق ولحظة هدوء</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>إضافة ملاحظات ومهام فرعية ومرفقات لمهام الجدول</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>استيراد البرامج الدراسية بـ JSON وحذف البرنامج بالكامل</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>تفعيل المتجر والأفاتارات والألقاب وثيمات المؤقت</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>نظام الأصدقاء وطلبات الصداقة وغرف الدراسة</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>تحديث مصادري ومشغل يوتيوب بأسلوب مريح مع مزامنة الفيديوهات الجديدة</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="faq">
-      <div class="section-head">
-        <h2>أسئلة شائعة</h2>
-      </div>
-      <div class="faq-list">
-        <details>
-          <summary>هل التطبيق متوفر لأجهزة آيفون (iOS)؟</summary>
-          <p>حالياً التطبيق متاح لأجهزة أندرويد فقط (إصدار 8.0 فأحدث)، وغير متوفر لأجهزة آيفون (iOS) في الوقت الحالي.</p>
-        </details>
-        <details>
-          <summary>كيف أحدث من النسخ القديمة دون ما يضيع تعبي؟</summary>
-          <p>للاحتياط دائماً صدّر نسخة احتياطية ZIP من حسابي ← النسخ الاحتياطي، ثم ثبّت الملف الجديد مباشرة فوق النسخة القديمة دون حذفها، وستنتقل جميع دروسك ومرفقاتك وامتحاناتك تلقائياً. ومن صفحة حسابي ← تحديثات التطبيق يمكنك التحديث مباشرة من داخل التطبيق.</p>
-        </details>
-        <details>
-          <summary>هل التطبيق يحتاج إنترنت ليعمل؟</summary>
-          <p>لا، كل الميزات الأساسية تعمل أوفلاين بالكامل. الإنترنت مطلوب فقط عند تشغيل فيديوهات يوتيوب، أو الدخول للدراسة مع الأصدقاء، أو استخدام مركز الذكاء الاصطناعي الاختياري، أو التحقق من التحديثات.</p>
-        </details>
-        <details>
-          <summary>كيف أضمن عدم ضياع بياناتي إذا فرمتت الجوال؟</summary>
-          <p>افتح تبويب حسابي ← النسخ الاحتياطي والبيانات ← اضغط «تصدير نسخة احتياطية كاملة» أو «مشاركة النسخة الاحتياطية» لحفظ ملف الـ ZIP في الرسائل المحفوظة على تلغرام.</p>
-        </details>
-      </div>
-    </section>
+    <!-- Bento Features Showcase -->
+    <section id="features" class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <h2>شو بيقدملك تطبيق مسار <span dir="ltr">v<span class="dynamic-version-num">3.2</span></span>؟</h2>
+          <p>مصمم على واقع دراسة طالب البكالوريا العلمي والأدبي في سورية — كل أداة تحل مشكلة دراسية حقيقية.</p>
+        </div>
 
-    <section id="support">
-      <div class="support-box">
-        <h2>التواصل والإبلاغ عن الأخطاء</h2>
-        <p>إذا واجهت أي مشكلة أو خطأ داخل التطبيق، يُرجى مراسلة المطور عبر تلغرام مع إرسال لقطة شاشة وتوضيح نوع جهازك:</p>
-        <div class="contact-links">
-          <a class="contact-btn" href="https://t.me/Mahmoud_Saibaa" target="_blank" rel="noopener noreferrer">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            <span>تلغرام: <span dir="ltr">@Mahmoud_Saibaa</span></span>
-          </a>
+        <div class="bento-top">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-head">
+                <div class="card-head-title">
+                  <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <h3>مكتبتي المرنة + استيراد المنهاج</h3>
+                </div>
+                <span class="version-tag">علمي • أدبي</span>
+              </div>
+              <p>أنشئ موادك ووحداتك ودروسك حسب ترتيب أستاذك، أو استورد منهاج البكالوريا العلمي والأدبي الجاهز بضغطة واحدة مع حرية التعديل والمشاركة.</p>
+            </div>
+            <div class="chip-row">
+              <span class="chip">استيراد بضغطة واحدة</span>
+              <span class="chip">ترتيب حسب الأستاذ</span>
+              <span class="chip">مشاركة الخطط</span>
+            </div>
+          </article>
+
+          <article class="card card-alt">
+            <div class="card-top">
+              <div class="card-head-title">
+                <div class="icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h3>مؤقت التركيز + الفرجة مقابل التطبيق</h3>
+              </div>
+              <p>مؤقت عملي (30–120 دقيقة وعد تصاعدي)، عدّاد طافي فوق التطبيقات، خيار كتم الإشعارات، ومؤشر يكشف وهم الإنجاز بين المشاهدة والحل الفعلي.</p>
+            </div>
+            <div class="flex-between" style="padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.84rem;">
+              <span>عدّاد طافي فوق التطبيقات</span>
+              <span class="mono" style="color: var(--primary);" dir="ltr">30–120 MIN</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="bento-mid">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-head-title">
+                <div class="icon-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <h3>التخطيط اليومي والمهام الفرعية</h3>
+              </div>
+              <p>خطط مهامك مع ملاحظات وخطوات فرعية ومرفقات، أو استورد برنامجك من أي صورة عبر JSON واحذفه أو رحّله بحرية كاملة.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-head-title">
+                <div class="icon-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                </div>
+                <h3>بطاقات SM-2 والأخطاء والنكشات</h3>
+              </div>
+              <p>بطاقات مراجعة ذكية بخوارزمية SM-2، اختبار عشوائي لعدة دروس ومواد، وسجل الأخطاء والنكشات بعداد تكرار، مع خريطة طريق رحلتك في البكالوريا.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-head-title">
+                <div class="icon-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-7a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/></svg>
+                </div>
+                <h3>مركز الذكاء الاصطناعي الاختياري</h3>
+              </div>
+              <p>محادثة دراسية ذكية بمعادلات واضحة وسجل محفوظ، توليد اختبارات من صفحات PDF أو الصور، ومحاكاة النماذج الاسترشادية بمفتاحك المجاني.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="bento-bot">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-head-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FDBC8" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                <h3>تسميع لايف وعارض HTML</h3>
+              </div>
+              <p>تسميع تفاعلي صوتي حي ووضع أوفلاين 60 ثانية، خرائط ذهنية تفاعلية، وعارض معزول وآمن لصفحات الشرح التفاعلية HTML.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-head-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FDBC8" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <h3>مصادري ومشغل يوتيوب</h3>
+              </div>
+              <p>مشاهدة قوائم الأساتذة بأسلوب يوتيوب المريح الخالي من التشتت، التحديث التلقائي للدروس الجديدة، الملاحظات، وتكرار A-B الصوتي.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-head-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FDBC8" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                <h3>الدراسة مع الأصدقاء والمتجر</h3>
+              </div>
+              <p>غرف دراسة، أصدقاء وطلبات صداقة، مؤقت دراسة جماعي، متجر مكافآت وأفاتارات وثيمات بنقاط تعبك، وروابط تلغرام أو واتساب.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-head-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FDBC8" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                <h3>النقل اللاسلكي والمعدل والـ ZIP</h3>
+              </div>
+              <p>انقل ملفاتك من اللابتوب للهاتف عبر الواي فاي بمسح QR، احسب معدلك (2700 علمي / 2400 أدبي)، وصدّر نسختك بصيغة ZIP.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="dua-card">
-        <h3>هدية مجانية لوجه الله لطلاب البكالوريا العلمي والأدبي</h3>
-        <p>
-          التطبيق مجاني تماماً بدون أي إعلانات أو اشتراكات؛ إن استفدت منه ولو بفكرة واحدة،
-          لا تنسَ الدعاء لي بالتوفيق بالبكالوريا، وقراءة سورة الفاتحة والدعاء بالرحمة والمغفرة عن روح والدي المرحوم
-          <strong>درويش صيبعة</strong>.
-        </p>
-        <a class="btn-primary download-link" href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.2/Masar-v3.2.apk" download="Masar-v3.2.apk">
-          <span>تحميل تطبيق مسار v<span class="dynamic-version-num">3.2</span> للأندرويد الآن</span>
-        </a>
+    <!-- Safe Installation -->
+    <section id="install" class="section-tight">
+      <div class="container">
+        <div class="card" style="padding: 28px;">
+          <div class="section-head" style="margin-bottom: 4px;">
+            <h2>طريقة التثبيت والتحديث الآمن</h2>
+            <p>لو كان عندك أي إصدار قديم، ثبّت الإصدار الجديد فوقه مباشرة دون حذفه حتى تحافظ على بياناتك.</p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="flex-between">
+                <span class="step-num mono">01</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FDBC8" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <h3>تحميل ملف التطبيق</h3>
+              <p>اضغط على زر التحميل أعلاه ليبدأ تنزيل ملف التطبيق المباشر فوراً دون أي صفحات إعلانات.</p>
+            </div>
+
+            <div class="step-card">
+              <div class="flex-between">
+                <span class="step-num mono">02</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FDBC8" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="8" x2="12" y2="14"/></svg>
+              </div>
+              <h3>فتح الملف والسماح بالتثبيت</h3>
+              <p>افتح ملف <strong class="mono" style="color: var(--text);" dir="ltr">Masar-v<span class="dynamic-version-num">3.2</span>.apk</strong> من التنزيلات، واسمح بالتثبيت من هذا المصدر إن طُلب منك.</p>
+            </div>
+
+            <div class="step-card">
+              <div class="flex-between">
+                <span class="step-num mono">03</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FDBC8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>تجاوز تنبيه Play Protect</h3>
+              <p>اضغط على «مزيد من التفاصيل» ثم «التثبيت على أي حال»، ويمكنك متابعة التحديثات القادمة مباشرة من داخل التطبيق.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <p><strong>لماذا قد يظهر تنبيه Google Play Protect؟</strong> لأن التطبيق مشروع طلابي مجاني 100% وغير مرفوع على متجر Google Play؛ التنبيه يظهر تلقائياً لأي ملف APK يتم تحميله من خارج المتجر ولا يعني وجود أي مشكلة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-tight">
+      <div class="container faq-grid">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2>أسئلة شائعة</h2>
+          <p>أجوبة سريعة حول التوافق، التحديثات، العمل أوفلاين، والنسخ الاحتياطي لبياناتك الدراسية.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>
+              <span>هل التطبيق متوفر لأجهزة آيفون (iOS)؟</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              التطبيق متوفر حالياً لأجهزة الأندرويد فقط (إصدار أندرويد 8.0 فأحدث)، وغير متوفر لنظام آيفون (iOS) في الوقت الحالي.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>كيف أحدث من النسخ القديمة دون ما يضيع تعبي؟</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              لا تحذف النسخة القديمة؛ فقط حمّل ملف التحديث الجديد وثبّته فوق النسخة الحالية مباشرة، وستبقى جميع موادك وجداولك ونقاطك محفوظة كما هي. ومن حسابي ← تحديثات التطبيق يمكنك التحديث مباشرة من داخل التطبيق.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>هل التطبيق يحتاج إنترنت ليعمل؟</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              مسار يعمل أوفلاين بالكامل في مكتبتك، الجدول اليومي، مؤقت التركيز، وبطاقات المراجعة SM-2. تحتاج الإنترنت فقط للميزات الاختيارية مثل مزامنة يوتيوب، الذكاء الاصطناعي، الدراسة مع الأصدقاء، أو التحقق من التحديثات.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>كيف أضمن عدم ضياع بياناتي إذا فرمتت الجوال؟</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              يمكنك تصدير نسخة احتياطية كاملة من بياناتك بصيغة ZIP وحفظها في الرسائل المحفوظة على تلغرام أو نقلها للابتوب، كما يمكنك مشاركة برنامجك الدراسي بصيغة JSON.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Dedication -->
+    <section id="contact" class="section-tight">
+      <div class="container bottom-grid">
+        <article class="card">
+          <div class="card-top">
+            <div class="card-head-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FDBC8" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <h3>التواصل والإبلاغ عن الأخطاء</h3>
+            </div>
+            <p>إذا واجهت أي مشكلة أو خطأ داخل التطبيق، يُرجى مراسلة المطور عبر تلغرام مع إرسال لقطة شاشة وتوضيح نوع جهازك.</p>
+          </div>
+          <div>
+            <a href="https://t.me/Mahmoud_Saibaa" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4FDBC8" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>تلغرام: <span dir="ltr">@Mahmoud_Saibaa</span></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card card-alt">
+          <div class="card-top">
+            <h3>هدية مجانية لوجه الله لطلاب البكالوريا العلمي والأدبي</h3>
+            <p>التطبيق مجاني تماماً بدون أي إعلانات أو اشتراكات؛ إن استفدت منه ولو بفكرة واحدة، لا تنسَ الدعاء لي بالتوفيق بالبكالوريا، وقراءة سورة الفاتحة والدعاء بالرحمة والمغفرة عن روح والدي المرحوم <strong>درويش صيبعة</strong>.</p>
+          </div>
+          <div>
+            <a href="https://github.com/mahmoud-saibaa/Masar-Page/releases/download/V3.2/Masar-v3.2.apk" download="Masar-v3.2.apk" class="btn btn-primary btn-lg download-link">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تحميل تطبيق مسار <span dir="ltr">v<span class="dynamic-version-num">3.2</span></span> للأندرويد الآن</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
+    <div class="container footer-inner">
       <p><strong>تطبيق مسار</strong> • الإصدار <span class="dynamic-version-num">3.2</span> • تطوير الطالب: <strong>محمود صيبعة</strong></p>
-      <p style="margin-top: 4px;">مخصّص لطلاب البكالوريا العلمي والأدبي في سورية (للأندرويد فقط)</p>
+      <p class="footer-muted">مخصّص لطلاب البكالوريا العلمي والأدبي في سورية (للأندرويد فقط)</p>
     </div>
   </footer>
 
   <script>
-    function handleMissingShot(img) {
-      var card = img.closest('.shot-card');
-      if (card) card.remove();
-      var grid = document.getElementById('gallery-grid');
-      var section = document.getElementById('gallery-section');
-      if (grid && grid.children.length === 0 && section) {
-        section.classList.add('hidden');
-      }
-    }
-
     (function () {
       var COUNTER_KEY = 'masar_saibaa_v2_downloads';
       var API_BASE = 'https://countapi.mileshilliard.com/api/v1';
@@ -761,8 +1161,7 @@
           if (countEl) countEl.textContent = 'متاح الآن';
         });
 
-      var links = document.querySelectorAll('.download-link');
-      links.forEach(function (link) {
+      document.querySelectorAll('.download-link').forEach(function (link) {
         link.addEventListener('click', function () {
           try {
             fetch(API_BASE + '/hit/' + COUNTER_KEY, { method: 'GET', keepalive: true })
@@ -777,16 +1176,16 @@
         });
       });
 
-      // قراءة رقم الإصدار ورابط الـ APK وما الجديد تلقائياً من version.json
+      // تحديث رقم الإصدار ورابط التحميل وقائمة ما الجديد تلقائياً من version.json
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (info) {
           if (!info) return;
-          var ver = (info.latestVersionName || '').trim();
-          var apk = (info.apkUrl || '').trim();
+          var ver = String(info.latestVersionName || '').trim();
+          var apk = String(info.apkUrl || '').trim();
 
           if (ver) {
-            document.title = 'مسار v' + ver + ' | رفيق البكالوريا العلمي والأدبي في سورية';
+            document.title = 'مسار v' + ver + ' | رفيقك الذكي لتنظيم دراسة البكالوريا';
             document.querySelectorAll('.dynamic-version-num').forEach(function (el) {
               el.textContent = ver;
             });
@@ -804,16 +1203,17 @@
           if (Array.isArray(info.improved)) notes = notes.concat(info.improved);
           if (Array.isArray(info.fixed)) notes = notes.concat(info.fixed);
 
-          var box = document.getElementById('whats-new-card');
-          var list = document.getElementById('whats-new-list');
-          if (box && list && notes.length > 0) {
-            list.innerHTML = '';
+          var listEl = document.getElementById('whats-new-list');
+          if (listEl && notes.length > 0) {
+            listEl.innerHTML = '';
             notes.slice(0, 6).forEach(function (item) {
               var li = document.createElement('li');
-              li.textContent = String(item);
-              list.appendChild(li);
+              li.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>';
+              var span = document.createElement('span');
+              span.textContent = String(item);
+              li.appendChild(span);
+              listEl.appendChild(li);
             });
-            box.classList.remove('hidden');
           }
         })
         .catch(function () {});
