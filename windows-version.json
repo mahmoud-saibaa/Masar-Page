@@ -1,11 +1,11 @@
 {
-  "latestVersionCode": 18,
+  "latestVersionCode": 20,
   "latestVersionName": "1.0.0",
   "downloadUrl": "https://mahmoud-saibaa.github.io/Masar-Page/",
-  "exeUrl": "https://github.com/mahmoud-saibaa/Masar-Page/releases/download/Win-V1.0.0-b18/Masar-Desktop-v1.0.0-Setup.exe",
-  "exeSha256": "5ed520a8b0869116aa8b4c1874401a4936320403209d188743c96cb26830709f",
-  "fileSizeMB": 13.1,
-  "publishedAt": "2026-12-27T20:42:55Z",
+  "exeUrl": "https://github.com/mahmoud-saibaa/Masar-Page/releases/download/Win-V1.0.0-b20/Masar-Desktop-v1.0.0-Setup.exe",
+  "exeSha256": "a051ad95fda9026b046894b6e8f89dfe3312ecbf1b0ba67ececca61119f4289f",
+  "fileSizeMB": 13.4,
+  "publishedAt": "2026-12-28T13:21:41Z",
   "added": "إصدار 1.0.0 من مسار للكمبيوتر بميزات جديدة",
   "improved": "تحسين الأداء واستقرار الشاشة المزدوجة",
   "fixed": "إصلاحات عامة وتحسين موثوقية التشغيل"
